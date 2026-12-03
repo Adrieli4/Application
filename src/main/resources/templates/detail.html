@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pokemondetaljer</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 760px; margin: 3rem auto; padding: 0 1.25rem; color: #17324d; background: #f4f7fa; }
+        main { background: white; border-radius: 16px; padding: 2rem; box-shadow: 0 8px 30px #17324d12; }
+        h1 { margin-top: 0; color: #123c5a; }
+        a { color: #087e8b; }
+    </style>
+</head>
+<body>
+<main>
+    <h1 th:text="${pokemon.name}">Pokemon namn</h1>
+    <p>Typ: <span th:text="${pokemon.getType()}">Typ</span></p>
+    <p>HP: <span th:text="${pokemon.getMaxHp()}">HP</span></p>
+    <a href="/pokemon">Tillbaka till pokedexet</a>
+</main>
+</body>
+</html>

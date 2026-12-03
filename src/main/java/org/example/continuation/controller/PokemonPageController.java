@@ -1,9 +1,11 @@
 package org.example.continuation.controller;
 
+import org.example.continuation.model.Pokemon;
 import org.example.continuation.service.PokemonService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
@@ -21,5 +23,18 @@ public class PokemonPageController {
         model.addAttribute("pokemon", pokemonService.findAllPokemon());
 
         return "list";
+    }
+
+    @GetMapping("/{name}")
+    public String pokemonDetails(@PathVariable String name, Model model){
+        Pokemon pokemon=pokemonService.findByName(name).orElse(null);
+
+        if (pokemon==null){
+            return "not-found";
+        }
+
+        model.addAttribute("pokemon", pokemon);
+
+        return "detail";
     }
 }
