@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${pageTitle}">Pokedex</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 900px; margin: 3rem auto; padding: 0 1.25rem; color: #17324d; background: #f4f7fa; }
+        main { background: white; border-radius: 16px; padding: 2rem; box-shadow: 0 8px 30px #17324d12; }
+        h1 { margin-top: 0; color: #123c5a; }
+        li { margin: .8rem 0; }
+        a { color: #087e8b; }
+        .note { color: #64788a; }
+    </style>
+</head>
+<body>
+<main>
+    <h1 th:text="${pageTitle}">Pokedex</h1>
+    <p class="note">Den här sidan renderas på serversidan med Spring MVC och Thymeleaf.</p>
+
+    <h2>Pokemon i pokedex</h2>
+    <ul>
+        <li th:each="pokemon : ${pokemon}">
+            <a th:href="@{/pokemon/{name}(name=${pokemon})}" th:text="${pokemon.name}">Pokemon name</a>
+        </li>
+    </ul>
+
+</main>
+</body>
+</html>
