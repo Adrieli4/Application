@@ -21,7 +21,7 @@
     <h2>Pokemon i pokedex</h2>
     <ul>
         <li th:each="pokemon : ${pokemon}">
-            <a th:href="@{/pokemon/{name}(name=${pokemon})}" th:text="${pokemon.name}">Pokemon namn</a>
+            <a th:href="@{/pokemon/{name}(name=${pokemon.name})}" th:text="${pokemon.name}">Pokemon namn</a>
         </li>
     </ul>
 

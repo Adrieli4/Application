@@ -22,6 +22,6 @@ public class PokemonService {
     }
 
     public Optional<Pokemon> findByName(String name){
-        return pokemonList.stream().filter(pokemon -> pokemon.getName().equals(name)).findFirst();
+        return pokemonList.stream().filter(pokemon -> pokemon.getName().equalsIgnoreCase(name)).findFirst();
     }
 }
