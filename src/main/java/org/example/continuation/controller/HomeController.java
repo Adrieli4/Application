@@ -12,7 +12,7 @@ public class HomeController {
     @GetMapping("/")
     public String home(Model model) {
         model.addAttribute("pageTitle", "Java fortsättning");
-        model.addAttribute("message", "Välkommen till kursens första Spring Boot-demo!");
+        model.addAttribute("message", "Välkommen till min första Spring Boot-demo!");
         model.addAttribute("topics", List.of(
                 "Spring Boot och Spring MVC",
                 "Thymeleaf och webbgränssnitt",
