@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/pokemon")
+@RequestMapping("/pokemon/api")
 public class PokemonApiController {
     private final PokemonService pokemonService;
 
