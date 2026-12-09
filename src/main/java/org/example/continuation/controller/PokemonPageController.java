@@ -1,6 +1,7 @@
 package org.example.continuation.controller;
 
 import org.example.continuation.model.Pokemon;
+import org.example.continuation.model.Type;
 import org.example.continuation.service.PokemonService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -36,5 +37,17 @@ public class PokemonPageController {
         model.addAttribute("pokemon", pokemon);
 
         return "detail";
+    }
+
+    @GetMapping("/type/{type}")
+    public String pokemonByType(@PathVariable Type type, Model model){
+        model.addAttribute("selectedType", type);
+        model.addAttribute("pokemon", pokemonService.findByType(type));
+
+        if (type==null){
+            return "not-found";
+        }
+
+        return "type";
     }
 }
