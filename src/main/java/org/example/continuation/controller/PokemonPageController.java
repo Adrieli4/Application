@@ -26,7 +26,7 @@ public class PokemonPageController {
         return "list";
     }
 
-    @GetMapping("/{name}")
+    @GetMapping("/name/{name}")
     public String pokemonDetails(@PathVariable String name, Model model){
         Pokemon pokemon=pokemonService.findByName(name).orElse(null);
 
