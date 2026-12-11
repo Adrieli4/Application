@@ -44,10 +44,6 @@ public class PokemonPageController {
         model.addAttribute("selectedType", type);
         model.addAttribute("pokemon", pokemonService.findByType(type));
 
-        if (type==null){
-            return "not-found";
-        }
-
         return "type";
     }
 }
