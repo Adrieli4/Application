@@ -14,8 +14,8 @@
 <body>
 <main>
     <h1 th:text="${pokemon.name}">Pokemon namn</h1>
-    <p>Typ: <span th:text="${pokemon.getType()}">Typ</span></p>
-    <p>HP: <span th:text="${pokemon.getMaxHp()}">HP</span></p>
+    <p>Typ: <span th:text="${pokemon.type}">Typ</span></p>
+    <p>HP: <span th:text="${pokemon.maxHp}">HP</span></p>
     <a href="/pokemon">Tillbaka till pokedexet</a>
 </main>
 </body>
