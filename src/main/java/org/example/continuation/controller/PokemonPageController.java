@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
 @RequestMapping("/pokemon")
-public class PokemonPageController {
+public class  PokemonPageController {
     private final PokemonService pokemonService;
 
     public PokemonPageController(PokemonService pokemonService) {
